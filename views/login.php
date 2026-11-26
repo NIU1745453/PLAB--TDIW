@@ -13,7 +13,7 @@
     </ul>
 <?php endif; ?>
 
-<form id="formLogin" class="login-form" method="post" action="index.php?accio=login">
+<form id="formLogin" class="login-form" method="post" action="controller/login.php">
     <h2>Inicia sessió</h2>
     <p>Introdueix les teves dades per iniciar sessió.</p>
 

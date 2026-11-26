@@ -46,4 +46,5 @@
     require __DIR__ . '/' . $pagina;           // what changes
     require __DIR__ . '/resource_footer.php';  // layout: bottom
 
+    //que las consultas sean directamente al controlador y no al Index.php
 ?>

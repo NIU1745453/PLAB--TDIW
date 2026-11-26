@@ -143,8 +143,8 @@ async function carregarProductes(categoria) {
     llista.textContent = "Carregant productes...";
 
     try {
-        const response = await fetch(
-            "index.php?accio=ajax-productes&categoria=" + encodeURIComponent(categoria)
+        fetch(
+            "controller/llistar_productes.php?categoria=" + encodeURIComponent(categoria)
         );
 
         if (!response.ok) {
@@ -175,8 +175,8 @@ async function carregarDetall(id) {
     llista.textContent = "Carregant producte...";
 
     try {
-        const response = await fetch(
-            "index.php?accio=ajax-detall-producte&id=" + encodeURIComponent(id)
+        fetch(
+            "controller/detall_producte.php?id="+ encodeURIComponent(id)
         );
 
         // Si el producte no existeix, el controlador retorna 404 -> response.ok és false
@@ -207,7 +207,7 @@ async function enviarRegistre(form) {
     try {
         // FormData agafa tots els inputs amb "name". No posem Content-Type:
         // el navegador el posa sol (amb el "boundary" que necessita PHP).
-        const response = await fetch("index.php?accio=ajax-registre", {
+        const response = await fetch("controller/registre.php", {
             method: "POST",
             body: new FormData(form)
         });
@@ -239,10 +239,10 @@ async function enviarLogin(form) {
     // Evitem que un doble clic enviï el formulari dues vegades
     boto.disabled = true;
     try {
-        const response = await fetch("index.php?accio=ajax-login", {
-            method: "POST",
-            body: new FormData(form)
-        });
+        const response = await fetch("controller/login.php", {    
+        method: "POST",
+        body: new FormData(form)
+    });
 
         if (!response.ok) {
             throw new Error("Error HTTP " + response.status);

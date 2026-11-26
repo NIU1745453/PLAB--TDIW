@@ -14,7 +14,7 @@
     </ul>
 <?php endif; ?>
 
-<form id="formRegistre" class="login-form" method="post" action="index.php?accio=registre">
+<form id="formRegistre" class="login-form" method="post" action="controller/registre.php">
     <h2>Registra't</h2>
     <p>Introdueix les teves dades per crear el teu compte.</p>
 
