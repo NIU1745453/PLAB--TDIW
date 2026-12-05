@@ -17,10 +17,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) session_start();
             $errors[] = "Les credencials no són correctes.";
         } else {
             session_regenerate_id(true);
-            $_SESSION['user_id'] = $user['id_user'];
-            $_SESSION['user_name'] = $user['nom'];
-            $_SESSION['user_email'] = $user['email'];
-            $_SESSION['logged_in'] = true;
+            $_SESSION['USER'] = [ 'user_id' => $user['id_user'], 'user_name' => $user['nom'], 'user_email' => $user['email'] ];
         }
 
         if (!empty($errors)) {
