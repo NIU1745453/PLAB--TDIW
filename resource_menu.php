@@ -21,9 +21,9 @@ $base = '/';
             <div id="categories"><ul>
                 <li><a href="<?= $base ?>index.php">Inici</a></li>
                 <?php if (!empty($_SESSION['USER'])): ?>
-                    <li><a href="<?= $base ?>controller/editar_perfil.php">Editar perfil</a></li>
-                    <li><a href="<?= $base ?>controller/mis_pedidos.php">Les meves comandes</a></li>
-                    <li><a href="<?= $base ?>controller/logout.php">Tancar sessió</a></li>
+                    <li><a href="<?= $base ?>index.php?accio=editar_perfil">Editar perfil</a></li>
+                    <li><a href="<?= $base ?>index.php?accio=mis_pedidos">Les meves comandes</a></li>
+                    <li><a href="<?= $base ?>index.php?accio=logout">Tancar sessió</a></li>
                 <?php else: ?>
                     <li><a href="<?= $base ?>index.php?accio=registre">Registrar-se</a></li>
                     <li><a href="<?= $base ?>index.php?accio=login">Login</a></li>
@@ -33,7 +33,7 @@ $base = '/';
         </div>
     </div>
     <h1><a href="<?= $base ?>index.php">Veleria</a></h1>
-    <form action="<?= $base ?>controller/cercar_productes.php" method="GET">
+    <form action="<?= $base ?>index.php?accio=cercar_productes" method="POST"> <!-- wtf? -->
         <input type="search" name="cerca" placeholder="Buscar productes">
         <button type="submit">Buscar</button>
     </form>

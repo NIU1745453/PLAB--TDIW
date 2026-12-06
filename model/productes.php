@@ -36,4 +36,25 @@
         if ($result === false) return null;
         return pg_fetch_assoc($result) ?: null;   // one row, or null if not found
     }
+
+    function cercar_productes($terme) {
+        if (!is_string($terme) || empty($terme)) {
+            return [];
+        }
+
+        $conn = connectaBd();
+        
+        $sql = 'SELECT id_producte, nom, preu, descripcio, imatge
+                FROM producte
+                WHERE actiu = TRUE AND nom ILIKE $1
+                ORDER BY id_producte';
+
+        $result = pg_query_params($conn, $sql, ['%' . $terme . '%']);
+
+        if ($result === false) {
+            return [];
+        }
+
+        return pg_fetch_all($result);
+    }
 ?>
