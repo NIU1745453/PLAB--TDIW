@@ -1,55 +1,40 @@
+<?php
+$base = '/';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Veleria</title>
-
-    <link rel="stylesheet" href="css/uab.css">
+    <link rel="stylesheet" href="<?= $base ?>css/uab.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/functions.js" defer></script>
+    <script src="<?= $base ?>js/functions.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="menu">
-            <button
-                id="menuButton"
-                type="button"
-                aria-label="Mostrar menú d'usuario"
-                aria-expanded="false"
-                aria-controls="menuCategorias">
-                ☰
-            </button>
-
-            <div id="menuCategorias" class="menu-categorias" hidden>
-                <p><?= !empty($_SESSION['logged_in']) ? 'El meu compte' : 'Menú' ?></p>
-                <div id="categories">
-                    <ul>
-                        <li><a href="index.php">Inici</a></li>
-                        <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']): ?>
-                            <li><a href="index.php?accio=perfil">Perfil</a></li>
-                            <li><a href="index.php?accio=logout">Tancar sessió</a></li>
-                        <?php else: ?>
-                            <li><a href="index.php?accio=registre">Registrar-se</a></li>
-                            <li><a href="index.php?accio=login">Login</a></li>
-                        <?php endif; ?>
-                    </ul>
-                    <!--<span>Cargando categorías...</span>-->
-                </div>
-            </div>
+<header>
+    <div class="menu">
+        <button id="menuButton" type="button" aria-label="Mostrar menú d'usuario"
+                aria-expanded="false" aria-controls="menuCategorias">☰</button>
+        <div id="menuCategorias" class="menu-categorias" hidden>
+            <p><?= !empty($_SESSION['USER']) ? 'El meu compte' : 'Menú' ?></p>
+            <div id="categories"><ul>
+                <li><a href="<?= $base ?>index.php">Inici</a></li>
+                <?php if (!empty($_SESSION['USER'])): ?>
+                    <li><a href="<?= $base ?>controller/editar_perfil.php">Editar perfil</a></li>
+                    <li><a href="<?= $base ?>controller/mis_pedidos.php">Les meves comandes</a></li>
+                    <li><a href="<?= $base ?>controller/logout.php">Tancar sessió</a></li>
+                <?php else: ?>
+                    <li><a href="<?= $base ?>index.php?accio=registre">Registrar-se</a></li>
+                    <li><a href="<?= $base ?>index.php?accio=login">Login</a></li>
+                <?php endif; ?>
+                <li><a href="<?= $base ?>index.php?accio=cistella">Cistella (<?= array_sum($_SESSION['carrito'] ?? []) ?>)</a></li>
+            </ul></div>
         </div>
-
-        <h1>
-            <a href="index.php">Veleria</a>
-        </h1>
-
-        <!--<div class="buscador">
-            <button type="button">Search</button>
-            <input type="text" aria-label="Buscar productos">
-
-            <button type="button" id="botonLogin">
-                Log in
-            </button>
-        </div>-->
-    </header>
+    </div>
+    <h1><a href="<?= $base ?>index.php">Veleria</a></h1>
+    <form action="<?= $base ?>controller/cercar_productes.php" method="GET">
+        <input type="search" name="cerca" placeholder="Buscar productes">
+        <button type="submit">Buscar</button>
+    </form>
+</header>

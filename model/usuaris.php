@@ -34,7 +34,7 @@
 
     function get_usuari_per_id($id_user)
     {
-        $conn = conectaBd();
+        $conn = connectaBd();
 
         $sql = 'SELECT id_user,nom,cognoms,email,codi_postal,direccio,aniversari FROM usuari WHERE id_user = $1';
 
@@ -61,4 +61,3 @@
 
         return $usuari;
     }
-?>

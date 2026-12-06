@@ -103,7 +103,17 @@ document.addEventListener("DOMContentLoaded", function () {
             //    Es comprova abans que .producte per si algun dia el botó està dins d'una targeta.
             const boto = e.target.closest(".afegir-cistella");
             if (boto) {
-                console.log("Afegir a la cistella el producte", boto.dataset.id);
+                fetch("controller/afegir_cistella.php", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                    body: new URLSearchParams({id_producte: boto.dataset.id, quantitat: 1})
+                })
+                .then(r => {
+                    if (!r.ok) throw new Error("No s'ha pogut afegir el producte");
+                    return r.json();
+                })
+                .then(data => alert("Producte afegit a la cistella. Unitats: " + data.quantitat))
+                .catch(err => alert(err.message));
                 return;
             }
 
@@ -144,7 +154,7 @@ async function carregarProductes(categoria) {
 
     try {
         const response = await fetch(
-            "index.php?accio=ajax-productes&categoria=" + encodeURIComponent(categoria)
+            "controller/llistar_productes.php?categoria=" + encodeURIComponent(categoria)
         );
 
         if (!response.ok) {
@@ -166,7 +176,7 @@ async function carregarProductes(categoria) {
 
 /**
  * Demana al servidor el detall d'un producte i el mostra a #product-list.
- * El servidor (index.php?accio=ajax-detall-producte) retorna un fragment HTML
+ * El servidor (controller/detall_producte.php) retorna un fragment HTML
  * generat per la vista views/detall_producte.php.
  */
 async function carregarDetall(id) {
@@ -176,7 +186,7 @@ async function carregarDetall(id) {
 
     try {
         const response = await fetch(
-            "index.php?accio=ajax-detall-producte&id=" + encodeURIComponent(id)
+            "controller/detall_producte.php?id=" + encodeURIComponent(id)
         );
 
         // Si el producte no existeix, el controlador retorna 404 -> response.ok és false
@@ -194,7 +204,7 @@ async function carregarDetall(id) {
 
 /**
  * Envia el formulari de registre amb fetch (POST) i mostra la resposta.
- * El servidor (index.php?accio=ajax-registre) retorna el fragment HTML de
+ * El servidor (controller/registre.php) retorna el fragment HTML de
  * views/registre.php: el formulari amb errors o el missatge "Compte creat".
  */
 async function enviarRegistre(form) {
@@ -207,7 +217,7 @@ async function enviarRegistre(form) {
     try {
         // FormData agafa tots els inputs amb "name". No posem Content-Type:
         // el navegador el posa sol (amb el "boundary" que necessita PHP).
-        const response = await fetch("index.php?accio=ajax-registre", {
+        const response = await fetch("controller/registre.php", {
             method: "POST",
             body: new FormData(form)
         });
@@ -229,7 +239,7 @@ async function enviarRegistre(form) {
 
 /**
  * Envia el formulari de login amb fetch (POST) i mostra la resposta.
- * El servidor (index.php?accio=ajax-login) retorna el fragment HTML de
+ * El servidor (controller/login.php) retorna el fragment HTML de
  * views/login.php: el formulari amb errors o el missatge "Login correcte".
  */
 async function enviarLogin(form) {
@@ -239,7 +249,7 @@ async function enviarLogin(form) {
     // Evitem que un doble clic enviï el formulari dues vegades
     boto.disabled = true;
     try {
-        const response = await fetch("index.php?accio=ajax-login", {
+        const response = await fetch("controller/login.php", {
             method: "POST",
             body: new FormData(form)
         });
