@@ -20,6 +20,21 @@
         case 'cistella':
             $pagina = 'resource_cistella.php';
             break;
+        case 'confirmacio':
+            $pagina = 'resource_confirmacio.php';
+            break;
+        case 'mis_pedidos':
+            $pagina = 'resource_mis_pedidos.php';
+            break;
+        case 'editar_perfil':
+            $pagina = 'resource_editar_perfil.php';
+            break;
+        case 'logout':
+            $pagina = 'resource_logout.php';
+            break;
+        case 'cercar_productes':
+            $pagina = 'resource_cercar_productes.php';
+            break;
         default:
             $pagina = 'resource_portada.php';
             break;

@@ -18,7 +18,11 @@
         </article>
     <?php endforeach; ?>
     <h3>Total: <?= number_format($total, 2) ?> €</h3>
-    <form action="controller/buidar_cistella.php" method="POST"><button type="submit">Buidar cistella</button></form>
-    <form action="controller/confirmar_comanda.php" method="POST"><button type="submit">Finalitzar compra</button></form>
+    <form action="index.php?accio=cistella" method="POST">
+        <button type="submit" name="cistella[operacio]" value="buidar">Buidar cistella</button>
+    </form>
+    <form action="index.php?accio=cistella" method="POST">
+        <button type="submit" name="cistella[operacio]" value="finalitzar">Finalitzar compra</button>
+    </form>
 <?php endif; ?>
 
