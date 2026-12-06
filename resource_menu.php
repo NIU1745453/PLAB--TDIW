@@ -17,10 +17,10 @@ $base = '/';
         <button id="menuButton" type="button" aria-label="Mostrar menú d'usuario"
                 aria-expanded="false" aria-controls="menuCategorias">☰</button>
         <div id="menuCategorias" class="menu-categorias" hidden>
-            <p><?= !empty($_SESSION['logged_in']) ? 'El meu compte' : 'Menú' ?></p>
+            <p><?= !empty($_SESSION['USER']) ? 'El meu compte' : 'Menú' ?></p>
             <div id="categories"><ul>
                 <li><a href="<?= $base ?>index.php">Inici</a></li>
-                <?php if (!empty($_SESSION['logged_in'])): ?>
+                <?php if (!empty($_SESSION['USER'])): ?>
                     <li><a href="<?= $base ?>controller/editar_perfil.php">Editar perfil</a></li>
                     <li><a href="<?= $base ?>controller/mis_pedidos.php">Les meves comandes</a></li>
                     <li><a href="<?= $base ?>controller/logout.php">Tancar sessió</a></li>
@@ -28,7 +28,7 @@ $base = '/';
                     <li><a href="<?= $base ?>index.php?accio=registre">Registrar-se</a></li>
                     <li><a href="<?= $base ?>index.php?accio=login">Login</a></li>
                 <?php endif; ?>
-                <li><a href="<?= $base ?>controller/cistella.php">Cistella (<?= array_sum($_SESSION['carrito'] ?? []) ?>)</a></li>
+                <li><a href="<?= $base ?>index.php?accio=cistella">Cistella (<?= array_sum($_SESSION['carrito'] ?? []) ?>)</a></li>
             </ul></div>
         </div>
     </div>

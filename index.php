@@ -17,6 +17,9 @@
         case 'llistar-productes':
             $pagina = 'resource_llistar_productes.php';
             break;
+        case 'cistella':
+            $pagina = 'resource_cistella.php';
+            break;
         default:
             $pagina = 'resource_portada.php';
             break;

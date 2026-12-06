@@ -13,6 +13,4 @@ foreach ($carrito as $id => $quantitat) {
         $productes[] = $p;
     }
 }
-require __DIR__ . '/../resource_menu.php';
 require __DIR__ . '/../views/cistella.php';
-require __DIR__ . '/../resource_footer.php';
